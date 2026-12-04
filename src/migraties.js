@@ -1,5 +1,7 @@
 const { randomBytes, scrypt } = require("node:crypto");
 const { promisify } = require("node:util");
+const { seedTestData } = require("./testdata-locaties");
+const { seedKlanten } = require("./testdata-klanten");
 
 const scryptAsync = promisify(scrypt);
 const DEFAULT_CLIENT_PASSWORD = "Welkom01";
@@ -317,6 +319,9 @@ async function runMigrations(pool) {
     ON password_reset_requests (tracking_token_hash)
     WHERE tracking_token_hash IS NOT NULL
   `);
+
+  await seedTestData(pool);
+  await seedKlanten(pool);
 }
 
 module.exports = {
