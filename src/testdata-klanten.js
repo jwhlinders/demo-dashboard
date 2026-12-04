@@ -4,7 +4,6 @@ const { Pool } = require("pg");
 const { fakerNL } = require("@faker-js/faker");
 const scryptAsync = promisify(scrypt);
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const TEST_PASSWORD = "Test1234!";
 
 const RECORDS_PER_RUN = 7;
@@ -50,14 +49,9 @@ function maakNieuwKlant() {
   };
 }
 
-const klanten = fakerNL.helpers.multiple(maakNieuwKlant, { count: RECORDS_PER_RUN });
-
-async function seedKlanten() {
-  if (!process.env.DATABASE_URL) {
-    throw new Error("Stel DATABASE_URL in voordat testklanten worden toegevoegd.");
-  }
-
-  const database = await pool.connect();
+async function seedKlanten(databasePool) {
+  const klanten = fakerNL.helpers.multiple(maakNieuwKlant, { count: RECORDS_PER_RUN });
+  const database = await databasePool.connect();
   try {
     await database.query("BEGIN");
     await database.query("SELECT pg_advisory_xact_lock(741852963)");
@@ -152,11 +146,20 @@ async function seedKlanten() {
   }
 }
 
-seedKlanten()
-  .catch((error) => {
-    console.error(`Testklanten toevoegen mislukt: ${error.message}`);
-    process.exitCode = 1;
-  })
-  .finally(() => pool.end());
+module.exports = { seedKlanten };
+
+if (require.main === module) {
+  if (!process.env.DATABASE_URL) {
+    throw new Error("Stel DATABASE_URL in voordat testklanten worden toegevoegd.");
+  }
+
+  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+  seedKlanten(pool)
+    .catch((error) => {
+      console.error(`Testklanten toevoegen mislukt: ${error.message}`);
+      process.exitCode = 1;
+    })
+    .finally(() => pool.end());
+}
 
 

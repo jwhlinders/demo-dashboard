@@ -16,9 +16,9 @@ Als `consultant` nog niet bestaat, wordt de beheerder `admin00` (`beheerder@dash
 De adresverwijzing loopt via `klanten.idadres` en `consultant.idadres`
 Afspraken verwijzen naar cliënten via hun `username`; de volledige naam wordt bij het tonen opgehaald uit `klanten`.
 
-## Lokale testaccounts
+## Testaccounts
 
-Vul een lokale testdatabase eerst met de basistabellen en locaties. Voer daarna vanuit de projectmap de scripts uit:
+Na het bijwerken van het databaseschema probeert de service bij iedere start testdata toe te voegen. Dit gebeurt ook na een productie-deploy. Er worden per start maximaal 5 locaties en 7 klanten toegevoegd; de scripts stoppen zodra er in totaal 15 locaties of 10 klanten in de tabellen staan. De scripts kunnen ook handmatig worden uitgevoerd:
 
 ```powershell
 npm run testdata:locaties
@@ -27,9 +27,8 @@ npm run testdata:klanten
 ```
 adressen worden automatisch opgevoerd bij toevoegen van consultants/klanten
 
-Deze scripts voegen fictieve testgegevens toe en zijn veilig opnieuw uit te voeren: bestaande testaccounts en adreskoppelingen worden overgeslagen. Consultants kunnen inloggen met gebruikersnaam bv `emulder`;
-Voor deze accounts is het tijdelijke wachtwoord `TestConsultant2026!`. De testklanten gebruiken de gebruikersnamen uit `src/testdata-klanten.js` en het tijdelijke wachtwoord `Welkom01`; 
-Gebruik deze scripts en wachtwoorden uitsluitend in een lokale testdatabase, niet in productie.
+Deze scripts voegen fictieve testgegevens toe en het aantal records is begrensd. Consultants kunnen inloggen met gebruikersnaam bv `emulder`; voor deze accounts is het tijdelijke wachtwoord `TestConsultant2026!`. De testklanten gebruiken de gebruikersnamen uit `src/testdata-klanten.js` en het tijdelijke wachtwoord `Test1234!`.
+Omdat de service deze testdata ook in productie kan toevoegen en testaccounts een vast, gedeeld wachtwoord hebben, gebruik dit niet met een database die echte klantgegevens bevat.
 
 ## Cliëntaccounts
 
