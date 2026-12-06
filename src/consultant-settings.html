@@ -660,14 +660,14 @@
     document.querySelector("#cancel-button").addEventListener("click", () => {
       if (creatingConsultant) {
         if (isDedicatedConsultantPage) {
-          window.location.href = "/";
+          window.location.href = "/dashboard";
           return;
         }
         setConsultantFormMode(false);
         document.querySelector("#settings-status").hidden = true;
         settingsError.hidden = true;
       } else {
-        window.location.href = "/";
+        window.location.href = "/dashboard";
       }
     });
     document.querySelector("#add-another-consultant-button").addEventListener("click", () => {
