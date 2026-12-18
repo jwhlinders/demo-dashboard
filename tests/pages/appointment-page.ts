@@ -117,7 +117,11 @@ export class AppointmentPage {
   async calendarDay(date: Date): Promise<Locator> {
     await this.calendarButton.click();
     await expect(this.calendar).toBeVisible();
-    const months = monthsBetween(new Date(), date);
+    const selectedDate = /^(\d{2})-(\d{2})-(\d{4})$/.exec(await this.date.inputValue());
+    const calendarStart = selectedDate
+      ? new Date(Number(selectedDate[3]), Number(selectedDate[2]) - 1, 1)
+      : new Date();
+    const months = monthsBetween(calendarStart, date);
     for (let i = 0; i < Math.abs(months); i++) {
       await this.calendar.locator(months > 0 ? '[data-calendar-next]' : '[data-calendar-previous]').click();
     }
